@@ -3314,14 +3314,6 @@ copyLink.addEventListener("click", async () => {
     caseOpt.addEventListener("change", () => { st.matchCase = caseOpt.checked; saveSettings(); if (text) scheduleAnalyse(true); });
     hyphenOpt.addEventListener("change", () => { st.hyphen = hyphenOpt.checked; saveSettings(); if (text) scheduleAnalyse(true); });
     sortBtn.addEventListener("click", () => { st.sort = st.sort === "count" ? "order" : "count"; saveSettings(); render(); });
-    page.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
-        const have = new Set(parseTerms(wordsBox.value).map((t) => t.toLowerCase()));
-        const add = b.dataset.preset.split(",").map((t) => t.trim()).filter((t) => !have.has(t.toLowerCase()));
-        if (!add.length) return;
-        const cur = wordsBox.value.trim().replace(/[,;]+$/, "");
-        wordsBox.value = (cur ? cur + ", " : "") + add.join(", ");
-        wordsBox.dispatchEvent(new Event("input"));
-    }));
 
     // ---------- getting the text in ----------
     function setSource(t, name) {
